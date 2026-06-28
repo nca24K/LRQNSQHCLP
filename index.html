@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LRQNSQHCLP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>LRQNSQHCLP</h1>
+      <p>Conecta personas que desean ayudar con personas que tienen necesidades o deseos materiales.</p>
+    </header>
+
+    <section class="columns">
+      <div class="col">
+        <h2>Personas con recursos</h2>
+        <form id="donorForm" novalidate>
+          <label for="dInsta">Instagram</label>
+          <input id="dInsta" name="dInsta" placeholder="ej. usuario_123" required />
+
+          <label for="dMin">Presupuesto mínimo (USD)</label>
+          <input id="dMin" name="dMin" type="number" min="0" placeholder="0" required />
+
+          <label for="dMax">Presupuesto máximo (USD)</label>
+          <input id="dMax" name="dMax" type="number" min="0" placeholder="100" required />
+
+          <div class="form-actions">
+            <button type="submit">Publicar</button>
+            <button type="button" id="clearDonors">Borrar donantes</button>
+          </div>
+          <div id="donorError" class="error" aria-live="polite"></div>
+        </form>
+
+        <div id="donors" class="list" aria-live="polite"></div>
+      </div>
+
+      <div class="col">
+        <h2>Solicitudes</h2>
+        <form id="requestForm" novalidate>
+          <label for="rInsta">Instagram</label>
+          <input id="rInsta" name="rInsta" placeholder="ej. usuario_solicita" required />
+
+          <label for="wish">Deseo o necesidad</label>
+          <textarea id="wish" name="wish" placeholder="Describe lo que necesitas" rows="4" required></textarea>
+
+          <div class="form-actions">
+            <button type="submit">Publicar</button>
+            <button type="button" id="clearRequests">Borrar solicitudes</button>
+          </div>
+          <div id="requestError" class="error" aria-live="polite"></div>
+        </form>
+
+        <div id="requests" class="list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer>
+      <button id="clearAll">Borrar todo (local)</button>
+      <p class="note">Versión demo local. Para que todos vean las publicaciones necesitas una base de datos y backend (Firebase/Supabase).</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
